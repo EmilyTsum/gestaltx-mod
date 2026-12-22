@@ -39,7 +39,10 @@ struct Capability: Identifiable {
     var values: [String: Any]? = nil
     var availableChoices: [PresetChoice] {
         // Preserve the device-specific Siri capability type and allow recovery from older overrides.
-        id == "siriOnDevice" ? [.keep, .disable, .removeAdded] : PresetChoice.allCases
+        if id == "siriOnDevice" { return [.keep, .disable, .removeAdded] }
+        // Apple Intelligence is the only preset that can explicitly write 0 to its flag.
+        if id == "ai" { return [.keep, .enable, .forceOff, .disable, .removeAdded] }
+        return PresetChoice.standardChoices
     }
     var requiresEnableConfirmation: Bool { id == "storage" }
     var effectHint: String {
@@ -62,6 +65,7 @@ struct Capability: Identifiable {
             switch choice {
             case .keep: break
             case .enable: document.set(values?[key] ?? enabled, for: key)
+            case .forceOff: document.set(values?[key] ?? NSNumber(value: 0), for: key)
             case .disable: document.set(snapshot.originalValue(for: key), for: key)
             case .removeAdded: document.set(nil, for: key)
             }
@@ -119,12 +123,14 @@ struct Capability: Identifiable {
 }
 
 enum PresetChoice: Int, CaseIterable, Identifiable {
-    case keep, enable, disable, removeAdded
+    case keep, enable, forceOff, disable, removeAdded
+    static let standardChoices: [PresetChoice] = [.keep, .enable, .disable, .removeAdded]
     var id: Int { rawValue }
     var title: String {
         switch self {
         case .keep: "Keep Current"
         case .enable: "Enable"
+        case .forceOff: "Turn Off (Set 0)"
         case .disable: "Disable (Restore Original)"
         case .removeAdded: "Remove Added Fields"
         }

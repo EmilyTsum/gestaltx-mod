@@ -275,6 +275,7 @@
   "Usually, changing the region code is enough. There is no need to change Sales Region.": "Thông thường, chỉ cần thay đổi mã vùng. Không cần đổi khu vực bán hàng.",
   "* If you previously changed Sales Region, restore your device's original sales region and apply it first.": "* Nếu trước đây bạn đã đổi khu vực bán hàng, hãy khôi phục khu vực bán hàng ban đầu của thiết bị và áp dụng trước.",
   "Changing the sales-region suffix may cause verification tools to report a mismatch with factory information.": "Thay đổi hậu tố khu vực bán hàng có thể khiến công cụ kiểm tra báo không khớp với thông tin xuất xưởng.",
+  "Turn Off (Set 0)": "Tắt (đặt thành 0)",
   "Disable (Restore Original)": "Tắt (khôi phục giá trị gốc)",
   "Remove Added Fields": "Xóa các trường đã thêm",
   "Disabling restores the recorded original values. Use Remove Added Fields only for fields you know were originally absent.": "Tắt sẽ khôi phục các giá trị gốc đã ghi lại. Chỉ dùng Xóa các trường đã thêm cho những trường mà bạn biết ban đầu không tồn tại.",

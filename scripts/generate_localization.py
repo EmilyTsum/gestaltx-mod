@@ -125,6 +125,7 @@ Ready	就绪
 Enable	启用
 Disable	停用
 Disable (Restore Original)	停用（恢复原值）
+Turn Off (Set 0)	关闭（设为 0）
 Remove Added Fields	移除新增字段
 Disabling restores the recorded original values. Use Remove Added Fields only for fields you know were originally absent.	停用会恢复已记录的原值。确认原本不存在的字段，才使用“移除新增字段”。
 Original values could not be read. No system changes were made.	无法读取原值记录，未修改系统文件。

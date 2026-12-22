@@ -32,6 +32,15 @@ import Foundation
         let document = try GestaltDocument(data: data)
         let snapshot = DocumentSnapshot(data: data, document: document, source: .local, name: "fixture")
 
+        let ai = Capability.all.first { $0.id == "ai" }!
+        var aiOff = document
+        aiOff.set(NSNumber(value: 1), for: ai.keys[0])
+        ai.apply(.forceOff, to: &aiOff, restoringFrom: snapshot)
+        try expect((aiOff.extra[ai.keys[0]] as? NSNumber)?.intValue == 0,
+                   "Apple Intelligence forceOff writes 0 to its capability flag")
+        ai.apply(.removeAdded, to: &aiOff, restoringFrom: snapshot)
+        try expect(aiOff.extra[ai.keys[0]] == nil, "Apple Intelligence removal deletes the flag")
+
         for capability in Capability.all where capability.availableChoices.contains(.enable) {
             var enabled = document
             capability.apply(.enable, to: &enabled, restoringFrom: snapshot)

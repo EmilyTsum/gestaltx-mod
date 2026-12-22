@@ -28,8 +28,11 @@ import Foundation
         try expect(siri.availableChoices == [.keep, .disable, .removeAdded],
                    "Siri exposes current-value and recovery choices")
         for capability in Capability.all where capability.id != siri.id {
-            try expect(capability.availableChoices == PresetChoice.allCases,
-                       "\(capability.id): all existing preset choices remain available")
+            let expected = capability.id == "ai"
+                ? [.keep, .enable, .forceOff, .disable, .removeAdded]
+                : PresetChoice.standardChoices
+            try expect(capability.availableChoices == expected,
+                       "\(capability.id): existing preset choices remain available")
         }
         let values: [(String, Any?)] = [
             ("absent", nil), ("false", NSNumber(value: false)), ("true", NSNumber(value: true)),

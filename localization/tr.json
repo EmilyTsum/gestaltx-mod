@@ -120,6 +120,7 @@
   "Ready": "Hazır",
   "Enable": "Etkinleştir",
   "Disable": "Devre Dışı Bırak",
+  "Turn Off (Set 0)": "Kapat (0 olarak ayarla)",
   "Disable (Restore Original)": "Devre Dışı Bırak (Özgünü Geri Yükle)",
   "Remove Added Fields": "Eklenen Alanları Kaldır",
   "Disabling restores the recorded original values. Use Remove Added Fields only for fields you know were originally absent.": "Devre dışı bırakmak kaydedilen özgün değerleri geri yükler. Eklenen Alanları Kaldır'ı yalnızca baştan yok olduğunu bildiğiniz alanlar için kullanın.",

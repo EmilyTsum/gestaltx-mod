@@ -275,6 +275,7 @@
   "Usually, changing the region code is enough. There is no need to change Sales Region.": "通常只需修改地區代碼，無需變更銷售地區。",
   "* If you previously changed Sales Region, restore your device's original sales region and apply it first.": "* 先前修改過銷售地區的使用者，請先改回裝置原本的銷售地區並套用。",
   "Changing the sales-region suffix may cause verification tools to report a mismatch with factory information.": "變更銷售地區尾碼可能導致驗機工具提示與出廠資訊不符。",
+  "Turn Off (Set 0)": "關閉（設為 0）",
   "Disable (Restore Original)": "停用（還原原值）",
   "Remove Added Fields": "移除新增欄位",
   "Disabling restores the recorded original values. Use Remove Added Fields only for fields you know were originally absent.": "停用會還原已記錄的原值。僅對確認原本不存在的欄位使用「移除新增欄位」。",

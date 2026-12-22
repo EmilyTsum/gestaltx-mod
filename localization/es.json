@@ -61,6 +61,7 @@
   "Ready": "Listo",
   "Enable": "Activar",
   "Disable": "Desactivar",
+  "Turn Off (Set 0)": "Desactivar (establecer en 0)",
   "Disable (Restore Original)": "Desactivar (restaurar original)",
   "Remove Added Fields": "Eliminar campos agregados",
   "Disabling restores the recorded original values. Use Remove Added Fields only for fields you know were originally absent.": "Desactivar restaura los valores originales registrados. Usa 'Eliminar campos agregados' solo para campos que sepas que originalmente no existían.",
